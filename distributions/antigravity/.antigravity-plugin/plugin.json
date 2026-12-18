@@ -1,0 +1,12 @@
+{
+	"name": "leak-review",
+	"displayName": "leak-review",
+	"version": "0.1.0",
+	"description": "A second look, before a push, for text copied from real work.",
+	"author": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"license": "MIT",
+	"repository": "https://github.com/justinkek/leak-review"
+}

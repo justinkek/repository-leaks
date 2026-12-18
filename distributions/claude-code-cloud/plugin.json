@@ -1,0 +1,43 @@
+{
+	"name": "leak-review",
+	"version": "0.1.0",
+	"description": "A second look, before a push, for text copied from real work.",
+	"displayName": "leak-review",
+	"license": "MIT",
+	"repository": "justinkek/leak-review",
+	"ai-plugin-sdk": {
+		"version": "0.15.1"
+	},
+	"author": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"ships": [],
+	"hooks": {
+		"before_tool": [
+			{
+				"script": "review-push.sh",
+				"on": [
+					"bash(git *)"
+				]
+			}
+		]
+	},
+	"settings": {
+		"MODEL": {
+			"kind": "text",
+			"default": "haiku",
+			"says": "the model that reads a push, as `claude --model` takes it"
+		},
+		"TIMEOUT": {
+			"kind": "count",
+			"default": "20",
+			"says": "the seconds a review may take before the push goes ahead unreviewed"
+		},
+		"MAX_LINES": {
+			"kind": "count",
+			"default": "400",
+			"says": "the most added lines a review reads; a longer push is cut to this many"
+		}
+	}
+}

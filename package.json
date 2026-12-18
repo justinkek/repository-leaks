@@ -1,0 +1,19 @@
+{
+	"name": "leak-review",
+	"version": "0.1.0",
+	"description": "A second look, before a push, for text copied from real work.",
+	"displayName": "leak-review",
+	"author": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"license": "MIT",
+	"pi": {
+		"extensions": [
+			"./distributions/pi/src/index.ts"
+		],
+		"skills": [
+			"./distributions/pi/skills"
+		]
+	}
+}

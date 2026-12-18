@@ -1,0 +1,15 @@
+{
+	"name": "leak-review",
+	"description": "A second look, before a push, for text copied from real work.",
+	"owner": {
+		"name": "Justin Kek",
+		"email": "justinkekjq@gmail.com"
+	},
+	"plugins": [
+		{
+			"name": "leak-review",
+			"source": "./distributions/claude",
+			"description": "A second look, before a push, for text copied from real work."
+		}
+	]
+}
