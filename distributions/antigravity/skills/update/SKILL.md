@@ -23,12 +23,6 @@ If it was already the latest, say so and change nothing.
 
 ## The steps for this install
 
-One install serves several clients. Read the signatures, then follow the
-steps under the one that matches.
-
-### Antigravity
-
-
     git clone --depth 1 https://github.com/justinkek/repository-leaks "${TMPDIR:-/tmp}/repository-leaks-install"
     mv "${TMPDIR:-/tmp}/repository-leaks-install/distributions/antigravity" "${TMPDIR:-/tmp}/repository-leaks-install/repository-leaks"
     agy plugin uninstall repository-leaks

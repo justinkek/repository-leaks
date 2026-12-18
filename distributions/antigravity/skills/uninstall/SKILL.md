@@ -21,12 +21,6 @@ it goes when the session ends.
 
 ## The steps for this install
 
-One install serves several clients. Read the signatures, then follow the
-steps under the one that matches.
-
-### Antigravity
-
-
     agy plugin uninstall repository-leaks
     rm -rf ~/.repository-leaks
 
