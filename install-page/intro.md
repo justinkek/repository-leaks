@@ -1,4 +1,4 @@
-# Installing leak-review
+# Installing repository-leaks
 
 (audience: humans)
 

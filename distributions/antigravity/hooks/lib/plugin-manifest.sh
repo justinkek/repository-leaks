@@ -3,16 +3,16 @@
 
 # The plugin these libraries were built for. Nothing else here names it.
 
-PLUGIN_NAME='leak-review'
-PLUGIN_PREFIX='LEAK_REVIEW'
-PLUGIN_DISPLAY_NAME='leak-review'
+PLUGIN_NAME='repository-leaks'
+PLUGIN_PREFIX='REPOSITORY_LEAKS'
+PLUGIN_DISPLAY_NAME='repository-leaks'
 
 plugin_setting_default() {
   case "$1" in
     STOP_NOTE_DIRECTORY) printf '%s' '{state}/notes' ;;
     UPDATE_CHECK) printf '%s' 'on' ;;
     UPDATE_CHECK_DAYS) printf '%s' '1' ;;
-    VERSION_SOURCE) printf '%s' 'https://raw.githubusercontent.com/justinkek/leak-review/main/package.json' ;;
+    VERSION_SOURCE) printf '%s' 'https://raw.githubusercontent.com/justinkek/repository-leaks/main/package.json' ;;
     MODEL) printf '%s' 'haiku' ;;
     TIMEOUT) printf '%s' '20' ;;
     MAX_LINES) printf '%s' '400' ;;

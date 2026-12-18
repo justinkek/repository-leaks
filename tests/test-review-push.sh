@@ -114,7 +114,7 @@ commit_file "src/greeting.txt" $'Hello from the sample app.\nIt greets nobody in
 output="$(hook_output 'git push --dry-run')"
 assert_eq "a dry run is not reviewed" "no" "$(reviewed)"
 
-output="$(LEAK_REVIEW_REVIEWING=1 hook_output 'git push')"
+output="$(REPOSITORY_LEAKS_REVIEWING=1 hook_output 'git push')"
 assert_eq "a push made from inside a review is not reviewed again" "no" "$(reviewed)"
 
 printf "\nTest group: a clean diff allows the push\n"
@@ -159,7 +159,7 @@ assert_eq "two findings are both quoted" "2" "$(printf '%s\n' "$reason" | grep -
 printf "\nTest group: a review that fails lets the push go ahead with one line\n"
 
 started="$SECONDS"
-output="$(LEAK_REVIEW_TIMEOUT=1 STUB_SLEEP=5 hook_output 'git push')"
+output="$(REPOSITORY_LEAKS_TIMEOUT=1 STUB_SLEEP=5 hook_output 'git push')"
 elapsed=$((SECONDS - started))
 assert_eq "a timeout gives no decision" "none" "$(decision_of "$output")"
 assert_eq "and prints one line" "1" "$(printf '%s\n' "$output" | grep --count '')"
@@ -212,7 +212,7 @@ assert_holds "a term list on disk never reaches the reviewer" "$((1 - $?))"
 
 git -C "$repository" push --quiet origin main 2>/dev/null
 commit_file "notes/long.txt" $'one\ntwo\nthree\nfour\nfive\n' "Add a long note"
-output="$(LEAK_REVIEW_MAX_LINES=3 STUB_REPLY='notes/long.txt:1: a test finding' hook_output 'git push')"
+output="$(REPOSITORY_LEAKS_MAX_LINES=3 STUB_REPLY='notes/long.txt:1: a test finding' hook_output 'git push')"
 assert_eq "a diff over the limit is cut to that many lines" "3" \
   "$(grep --count --extended-regexp '^(commit [0-9a-f]+ message|notes/long.txt):[0-9]+: ' "$STUB_RECORD/prompt")"
 grep --quiet --fixed-strings 'notes/long.txt:3: three' "$STUB_RECORD/prompt"

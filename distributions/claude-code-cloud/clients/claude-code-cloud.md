@@ -1,4 +1,4 @@
-# leak-review for Claude Code, in the cloud
+# repository-leaks for Claude Code, in the cloud
 
 (audience: humans)
 
@@ -18,10 +18,10 @@ A cloud session resolves no marketplace, so the marketplace install does not wor
 2. Ask the agent to run the "Cloud Session Install Script" (see below).
 3. The hooks take effect from your next message. Session start has passed, so ask the agent to run the session start hook against this one:
 
-        printf '{}' | /opt/leak-review/distributions/claude-code-cloud/hooks/
+        printf '{}' | /opt/repository-leaks/distributions/claude-code-cloud/hooks/
 
-4. The skills are on disk as soon as the script finishes, and an agent follows one by reading it at `/opt/leak-review/distributions/claude-code-cloud/skills/<name>/SKILL.md`. Nothing waits on the menu.
-5. Run `/reload-skills` when you want them listed in the menu, as `/leak-review-settings`, `/leak-review-update` and the rest. Each skill carries the plugin's name, so a second plugin built the same way never overwrites it. `/reload-plugins` does not work over a remote connection, and this install method adds no plugin.
+4. The skills are on disk as soon as the script finishes, and an agent follows one by reading it at `/opt/repository-leaks/distributions/claude-code-cloud/skills/<name>/SKILL.md`. Nothing waits on the menu.
+5. Run `/reload-skills` when you want them listed in the menu, as `/repository-leaks-settings`, `/repository-leaks-update` and the rest. Each skill carries the plugin's name, so a second plugin built the same way never overwrites it. `/reload-plugins` does not work over a remote connection, and this install method adds no plugin.
 
 The container takes all of it away when the session ends.
 
@@ -31,38 +31,38 @@ Paste this once.
 
 ```bash
 #!/bin/bash
-if git clone --depth 1 https://github.com/justinkek/leak-review /opt/leak-review.new; then
-	rm -rf /opt/leak-review
-	mv /opt/leak-review.new /opt/leak-review
+if git clone --depth 1 https://github.com/justinkek/repository-leaks /opt/repository-leaks.new; then
+	rm -rf /opt/repository-leaks
+	mv /opt/repository-leaks.new /opt/repository-leaks
 else
-	echo "leak-review: the clone failed, keeping whatever was already there" >&2
-	rm -rf /opt/leak-review.new
+	echo "repository-leaks: the clone failed, keeping whatever was already there" >&2
+	rm -rf /opt/repository-leaks.new
 fi
-/opt/leak-review/distributions/claude-code-cloud/install.sh || true
+/opt/repository-leaks/distributions/claude-code-cloud/install.sh || true
 ```
 
 ## Updating
 
 Installed by the Cloud Session Install Script from
-🔗 [the install instructions](https://github.com/justinkek/leak-review/blob/main/INSTALL.md), where the checkout lives at
-`/opt/leak-review` inside the container.
+🔗 [the install instructions](https://github.com/justinkek/repository-leaks/blob/main/INSTALL.md), where the checkout lives at
+`/opt/repository-leaks` inside the container.
 
 For every session, edit anything in the Setup script field of your cloud
 environment. The edit rebuilds the environment, which runs the script again and
 pulls the latest release. An untouched environment rebuilds about weekly on its
 own, so it follows releases either way.
 
-For the current session, run `/leak-review-update`, or ask the agent to
-update leak-review.
+For the current session, run `/repository-leaks-update`, or ask the agent to
+update repository-leaks.
 
 (audience: agents) Run the refresh script. Pulling the checkout on its own is not an update.
 
-    printf '{}' | /opt/leak-review/distributions/claude-code-cloud/refresh.sh
+    printf '{}' | /opt/repository-leaks/distributions/claude-code-cloud/refresh.sh
 
 (audience: agents) Then run the session start hook again, since the copy in the
 menu is the one loaded before the update:
 
-    printf '{}' | /opt/leak-review/distributions/claude-code-cloud/hooks/
+    printf '{}' | /opt/repository-leaks/distributions/claude-code-cloud/hooks/
 
 Run `/reload-skills` when you want the menu to list the new copy. The skills on
 disk are already the new ones, and an agent reads them there.
@@ -72,7 +72,7 @@ disk are already the new ones, and an agent reads them there.
 Install a branch or a tag in place of the released version by naming it on the
 clone in the install script:
 
-    git clone --depth 1 --branch <branch-or-tag> https://github.com/justinkek/leak-review /opt/leak-review.new
+    git clone --depth 1 --branch <branch-or-tag> https://github.com/justinkek/repository-leaks /opt/repository-leaks.new
 
 To go back to the released version, put the line back as it is written above.
 A new session rebuilds the container, so nothing is left of the branch once the

@@ -1,11 +1,11 @@
-# leak-review for Claude Chat
+# repository-leaks for Claude Chat
 
 (audience: humans)
 
 ## Installing
 
 Open the plus menu beside the message box, then Plugins, then Browse plugins,
-and install leak-review. Its skills appear under the plugin's own entry
+and install repository-leaks. Its skills appear under the plugin's own entry
 in that menu.
 
 No hook runs in Chat, so nothing the plugin would print at session start
@@ -27,7 +27,7 @@ Open the plus menu, then Plugins, then Manage plugins, and update it there.
 
 Open the plus menu, then Plugins, then Manage plugins, and remove it there.
 
-Nothing here writes `~/.leak-review`, so the removal leaves nothing behind.
+Nothing here writes `~/.repository-leaks`, so the removal leaves nothing behind.
 
 ## Note
 

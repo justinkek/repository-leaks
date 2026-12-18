@@ -1,4 +1,4 @@
-# leak-review
+# repository-leaks
 
 (audience: humans)
 
@@ -39,11 +39,11 @@ It runs `claude --print --safe-mode --tools ""` on `MODEL`, so the review sessio
 
 | Setting | Default | What it is |
 | --- | --- | --- |
-| `LEAK_REVIEW_MODEL` | `haiku` | the model that reads a push, as `claude --model` takes it |
-| `LEAK_REVIEW_TIMEOUT` | `20` | the seconds a review may take before the push goes ahead unreviewed |
-| `LEAK_REVIEW_MAX_LINES` | `400` | the most added lines a review reads |
+| `REPOSITORY_LEAKS_MODEL` | `haiku` | the model that reads a push, as `claude --model` takes it |
+| `REPOSITORY_LEAKS_TIMEOUT` | `20` | the seconds a review may take before the push goes ahead unreviewed |
+| `REPOSITORY_LEAKS_MAX_LINES` | `400` | the most added lines a review reads |
 
-Set one in the environment, or without the `LEAK_REVIEW_` prefix in a project's `.leak-review/settings.json` or in `~/.leak-review/settings.json`.
+Set one in the environment, or without the `REPOSITORY_LEAKS_` prefix in a project's `.repository-leaks/settings.json` or in `~/.repository-leaks/settings.json`.
 
 ## What it does not catch
 
@@ -58,7 +58,7 @@ Set one in the environment, or without the `LEAK_REVIEW_` prefix in a project's 
 Copy/paste into your CLI prompt:
 
 ```text
-Install the leak-review plugin from https://github.com/justinkek/leak-review, refer to the repo's INSTALL.md for instructions.
+Install the repository-leaks plugin from https://github.com/justinkek/repository-leaks, refer to the repo's INSTALL.md for instructions.
 ```
 
 Or 🔗 [check the installation instructions](INSTALL.md).

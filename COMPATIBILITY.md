@@ -1,4 +1,4 @@
-# Where leak-review can be installed
+# Where repository-leaks can be installed
 
 (audience: humans)
 

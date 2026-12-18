@@ -1,9 +1,9 @@
 ---
 name: resume
-description: Let leak-review print again in this conversation
+description: Let repository-leaks print again in this conversation
 ---
 
-# Resuming leak-review here
+# Resuming repository-leaks here
 
 Running this skill is the go-ahead for the one command below, and for nothing
 else.
@@ -18,7 +18,7 @@ to be given it again.
 
 ## Note
 
-Rendered from leak-review 0.1.0. Say that version when asked which one is
+Rendered from repository-leaks 0.1.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

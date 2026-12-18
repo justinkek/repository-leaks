@@ -1,9 +1,9 @@
 ---
 name: update
-description: Update leak-review to the latest version
+description: Update repository-leaks to the latest version
 ---
 
-# Updating leak-review
+# Updating repository-leaks
 
 Running this skill is the go-ahead. Update, then say which version was
 installed and which one is now.
@@ -29,11 +29,11 @@ steps under the one that matches.
 ### Pi
 
 
-    pi update git:github.com/justinkek/leak-review
+    pi update git:github.com/justinkek/repository-leaks
 
 ## Note
 
-Rendered from leak-review 0.1.0. Say that version when asked which one is
+Rendered from repository-leaks 0.1.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

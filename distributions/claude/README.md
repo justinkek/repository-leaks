@@ -1,4 +1,4 @@
-# leak-review for Claude
+# repository-leaks for Claude
 
 (audience: humans)
 
@@ -6,15 +6,15 @@
 
 ### Claude Code, on your machine
 
-    claude plugin marketplace add justinkek/leak-review
-    claude plugin install leak-review@leak-review
+    claude plugin marketplace add justinkek/repository-leaks
+    claude plugin install repository-leaks@repository-leaks
 
-(audience: agents) These two commands are for Claude Code and nothing else. In a Claude Code session, check whether `SKIP_PLUGIN_MARKETPLACE` is set first: if it is, the session is a cloud one, so say so and follow the cloud steps at 🔗 [distributions/claude-code-cloud](https://github.com/justinkek/leak-review/tree/main/distributions/claude-code-cloud) instead.
+(audience: agents) These two commands are for Claude Code and nothing else. In a Claude Code session, check whether `SKIP_PLUGIN_MARKETPLACE` is set first: if it is, the session is a cloud one, so say so and follow the cloud steps at 🔗 [distributions/claude-code-cloud](https://github.com/justinkek/repository-leaks/tree/main/distributions/claude-code-cloud) instead.
 
 ### ZCode
 
 Open Settings, then Plugin Management, then Discover, and add
-`justinkek/leak-review` with the `+` button. It installs the same plugin
+`justinkek/repository-leaks` with the `+` button. It installs the same plugin
 as Claude Code does.
 
 The hooks load when a session starts, so the session you installed from does
@@ -31,7 +31,7 @@ click. Print these steps for them and stop.
 ### Claude Chat
 
 Open the plus menu beside the message box, then Plugins, then Browse plugins,
-and install leak-review. Its skills appear under the plugin's own entry
+and install repository-leaks. Its skills appear under the plugin's own entry
 in that menu.
 
 No hook runs in Chat, so nothing the plugin would print at session start
@@ -48,7 +48,7 @@ click. Print these steps for them and stop.
 ### Claude Cowork
 
 Open the plus menu beside the message box, then Plugins, then Browse plugins,
-and install leak-review. Its skills appear under the plugin's own entry
+and install repository-leaks. Its skills appear under the plugin's own entry
 in that menu.
 
 The hooks run here, so a conversation started after the install gets what the
@@ -65,8 +65,8 @@ click. Print these steps for them and stop.
 
 ### Claude Code, on your machine
 
-    claude plugin marketplace update leak-review
-    claude plugin update leak-review@leak-review
+    claude plugin marketplace update repository-leaks
+    claude plugin update repository-leaks@repository-leaks
 
 Load the new copy into a session already running by restarting it or running
 `/reload-plugins`.
@@ -74,7 +74,7 @@ Load the new copy into a session already running by restarting it or running
 If the version does not move, the marketplace snapshot is stale: the first of
 the two commands failed or was skipped.
 
-Your settings are in `~/.leak-review` and no install touches them.
+Your settings are in `~/.repository-leaks` and no install touches them.
 
 ### ZCode
 
@@ -82,7 +82,7 @@ Update it under Settings, Plugin Management, where it was added. The bundled
 command line cannot install or update a plugin, so the only way in is the
 window.
 
-Your settings are in `~/.leak-review` and no update touches them.
+Your settings are in `~/.repository-leaks` and no update touches them.
 
 ### Claude Chat
 
@@ -98,15 +98,15 @@ Open the plus menu, then Plugins, then Manage plugins, and update it there.
 
 Install a branch or a tag in place of the released version:
 
-    claude plugin marketplace remove leak-review
-    claude plugin marketplace add justinkek/leak-review@<branch-or-tag>
-    claude plugin install leak-review@leak-review
+    claude plugin marketplace remove repository-leaks
+    claude plugin marketplace add justinkek/repository-leaks@<branch-or-tag>
+    claude plugin install repository-leaks@repository-leaks
 
 Start a new session. To go back to the released version, run the same three
 commands with the `@<branch-or-tag>` left off the second one.
 
-The `@` part takes a branch, a tag or a commit, so `@leak-review--v<version>`
-installs that exact release. Your settings live in `~/.leak-review` and the removal
+The `@` part takes a branch, a tag or a commit, so `@repository-leaks--v<version>`
+installs that exact release. Your settings live in `~/.repository-leaks` and the removal
 does not touch them.
 
 (audience: agents) The three commands are the whole thing. Do not clone the
@@ -117,9 +117,9 @@ and added back pointing at the branch.
 
 ### Claude Code, on your machine
 
-    claude plugin uninstall leak-review@leak-review
-    claude plugin marketplace remove leak-review
-    rm -rf ~/.leak-review
+    claude plugin uninstall repository-leaks@repository-leaks
+    claude plugin marketplace remove repository-leaks
+    rm -rf ~/.repository-leaks
 
 The last of the three takes the settings and the state with it, so nothing is
 left.
@@ -128,7 +128,7 @@ left.
 
 Remove it under Settings, Plugin Management, where it was added.
 
-    rm -rf ~/.leak-review
+    rm -rf ~/.repository-leaks
 
 That takes the settings and the state with it, so nothing is left.
 
@@ -136,13 +136,13 @@ That takes the settings and the state with it, so nothing is left.
 
 Open the plus menu, then Plugins, then Manage plugins, and remove it there.
 
-Nothing here writes `~/.leak-review`, so the removal leaves nothing behind.
+Nothing here writes `~/.repository-leaks`, so the removal leaves nothing behind.
 
 ### Claude Cowork
 
 Open the plus menu, then Plugins, then Manage plugins, and remove it there.
 
-`~/.leak-review` is inside the session's container, which is discarded when
+`~/.repository-leaks` is inside the session's container, which is discarded when
 the session ends, so nothing is left after that.
 
 ## Note

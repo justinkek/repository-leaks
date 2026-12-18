@@ -1,4 +1,4 @@
-# Installing leak-review
+# Installing repository-leaks
 
 (audience: humans)
 
@@ -32,7 +32,7 @@ The review is a hook that runs before a shell command. A client that runs no hoo
 
 ## What a removal leaves behind
 
-Nothing: the uninstall steps remove the directory the plugin keeps to itself, `~/.leak-review`, along with the plugin.
+Nothing: the uninstall steps remove the directory the plugin keeps to itself, `~/.repository-leaks`, along with the plugin.
 
 ## Note
 

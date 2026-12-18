@@ -1,13 +1,13 @@
 {
-	"name": "leak-review",
+	"name": "repository-leaks",
 	"description": "A second look, before a push, for text copied from real work.",
 	"owner": {
 		"name": "Justin Kek",
-		"email": "justinkekjq@gmail.com"
+		"email": "57725347+justinkek@users.noreply.github.com"
 	},
 	"plugins": [
 		{
-			"name": "leak-review",
+			"name": "repository-leaks",
 			"source": "./distributions/claude",
 			"description": "A second look, before a push, for text copied from real work."
 		}

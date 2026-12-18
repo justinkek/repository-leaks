@@ -1,18 +1,18 @@
-# leak-review for Claude Code, on your machine
+# repository-leaks for Claude Code, on your machine
 
 (audience: humans)
 
 ## Installing
 
-    claude plugin marketplace add justinkek/leak-review
-    claude plugin install leak-review@leak-review
+    claude plugin marketplace add justinkek/repository-leaks
+    claude plugin install repository-leaks@repository-leaks
 
-(audience: agents) These two commands are for Claude Code and nothing else. In a Claude Code session, check whether `SKIP_PLUGIN_MARKETPLACE` is set first: if it is, the session is a cloud one, so say so and follow the cloud steps at 🔗 [distributions/claude-code-cloud](https://github.com/justinkek/leak-review/tree/main/distributions/claude-code-cloud) instead.
+(audience: agents) These two commands are for Claude Code and nothing else. In a Claude Code session, check whether `SKIP_PLUGIN_MARKETPLACE` is set first: if it is, the session is a cloud one, so say so and follow the cloud steps at 🔗 [distributions/claude-code-cloud](https://github.com/justinkek/repository-leaks/tree/main/distributions/claude-code-cloud) instead.
 
 ## Updating
 
-    claude plugin marketplace update leak-review
-    claude plugin update leak-review@leak-review
+    claude plugin marketplace update repository-leaks
+    claude plugin update repository-leaks@repository-leaks
 
 Load the new copy into a session already running by restarting it or running
 `/reload-plugins`.
@@ -20,21 +20,21 @@ Load the new copy into a session already running by restarting it or running
 If the version does not move, the marketplace snapshot is stale: the first of
 the two commands failed or was skipped.
 
-Your settings are in `~/.leak-review` and no install touches them.
+Your settings are in `~/.repository-leaks` and no install touches them.
 
 ## Trying a branch
 
 Install a branch or a tag in place of the released version:
 
-    claude plugin marketplace remove leak-review
-    claude plugin marketplace add justinkek/leak-review@<branch-or-tag>
-    claude plugin install leak-review@leak-review
+    claude plugin marketplace remove repository-leaks
+    claude plugin marketplace add justinkek/repository-leaks@<branch-or-tag>
+    claude plugin install repository-leaks@repository-leaks
 
 Start a new session. To go back to the released version, run the same three
 commands with the `@<branch-or-tag>` left off the second one.
 
-The `@` part takes a branch, a tag or a commit, so `@leak-review--v<version>`
-installs that exact release. Your settings live in `~/.leak-review` and the removal
+The `@` part takes a branch, a tag or a commit, so `@repository-leaks--v<version>`
+installs that exact release. Your settings live in `~/.repository-leaks` and the removal
 does not touch them.
 
 (audience: agents) The three commands are the whole thing. Do not clone the
@@ -43,9 +43,9 @@ and added back pointing at the branch.
 
 ## Uninstalling
 
-    claude plugin uninstall leak-review@leak-review
-    claude plugin marketplace remove leak-review
-    rm -rf ~/.leak-review
+    claude plugin uninstall repository-leaks@repository-leaks
+    claude plugin marketplace remove repository-leaks
+    rm -rf ~/.repository-leaks
 
 The last of the three takes the settings and the state with it, so nothing is
 left.

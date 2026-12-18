@@ -5,7 +5,7 @@
 				"hooks": [
 					{
 						"type": "command",
-						"command": "bash \"/opt/leak-review/distributions/claude-code-cloud/refresh.sh\""
+						"command": "bash \"/opt/repository-leaks/distributions/claude-code-cloud/refresh.sh\""
 					}
 				]
 			}
@@ -16,7 +16,7 @@
 				"hooks": [
 					{
 						"type": "command",
-						"command": "bash \"/opt/leak-review/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/leak-review/distributions/claude-code-cloud/hooks/review-push.sh\"",
+						"command": "bash \"/opt/repository-leaks/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/repository-leaks/distributions/claude-code-cloud/hooks/review-push.sh\"",
 						"if": "Bash(git *)"
 					}
 				]
@@ -26,7 +26,7 @@
 				"hooks": [
 					{
 						"type": "command",
-						"command": "bash \"/opt/leak-review/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/leak-review/distributions/claude-code-cloud/hooks/review-push.sh\""
+						"command": "bash \"/opt/repository-leaks/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/repository-leaks/distributions/claude-code-cloud/hooks/review-push.sh\""
 					}
 				]
 			}
@@ -36,11 +36,11 @@
 				"hooks": [
 					{
 						"type": "command",
-						"command": "bash \"/opt/leak-review/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/leak-review/distributions/claude-code-cloud/hooks/note-a-new-version.sh\""
+						"command": "bash \"/opt/repository-leaks/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/repository-leaks/distributions/claude-code-cloud/hooks/note-a-new-version.sh\""
 					},
 					{
 						"type": "command",
-						"command": "bash \"/opt/leak-review/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/leak-review/distributions/claude-code-cloud/hooks/replay-notes.sh\""
+						"command": "bash \"/opt/repository-leaks/distributions/claude-code-cloud/hooks/unless-paused.sh\" \"/opt/repository-leaks/distributions/claude-code-cloud/hooks/replay-notes.sh\""
 					}
 				]
 			}

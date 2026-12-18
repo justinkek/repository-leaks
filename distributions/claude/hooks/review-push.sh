@@ -3,7 +3,7 @@
 
 payload="$(cat)"
 
-[ -z "${LEAK_REVIEW_REVIEWING-}" ] || exit 0
+[ -z "${REPOSITORY_LEAKS_REVIEWING-}" ] || exit 0
 command -v jq >/dev/null 2>&1 || exit 0
 command -v git >/dev/null 2>&1 || exit 0
 
@@ -14,7 +14,7 @@ hooks_directory="$(dirname "$0")"
 . "$hooks_directory/lib/settings.sh"
 
 skipped() {
-  jq --null-input --compact-output --arg message "leak-review skipped the review, so the push goes ahead unreviewed: $1" \
+  jq --null-input --compact-output --arg message "repository-leaks skipped the review, so the push goes ahead unreviewed: $1" \
     '{systemMessage: $message}'
   exit 0
 }
@@ -168,11 +168,11 @@ new_commits="$(in_repository rev-list --no-merges "${pushed[@]}" 2>/dev/null)" \
 ignored_paths='(^|/)(node_modules|bower_components)/|(^|/)(deno\.lock|npm-shrinkwrap\.json|package-lock\.json|pnpm-lock\.yaml|yarn\.lock|gradle\.lockfile)$|\.lockb?$|(^|/)go\.(mod|sum|work|work\.sum)$|(^|/)vendor/modules\.txt$|(^|/)(gradlew|gradlew\.bat|mvnw|mvnw\.cmd)$|\.(bmp|gif|jpe?g|png|svg|tiff?|ico|webp|eot|otf|ttf|woff2?|docx?|xlsx?|pdf|bin|socket|vsidx|v2|suo|wsuo|dll|pdb|exe|gltf|gem|zip|gz|tgz|jar)$'
 
 added_lines="$(in_repository log --patch --no-merges --no-color --no-ext-diff --no-textconv --unified=0 \
-  --format='leak-review-commit %h%n%B%nleak-review-patch' "${pushed[@]}" 2>/dev/null \
+  --format='repository-leaks-commit %h%n%B%nrepository-leaks-patch' "${pushed[@]}" 2>/dev/null \
   | ignored_paths="$ignored_paths" awk '
     BEGIN { ignored = ENVIRON["ignored_paths"] }
-    /^leak-review-commit / { commit = $2; in_message = 1; message_line = 0; next }
-    in_message && /^leak-review-patch$/ { in_message = 0; in_header = 0; next }
+    /^repository-leaks-commit / { commit = $2; in_message = 1; message_line = 0; next }
+    in_message && /^repository-leaks-patch$/ { in_message = 0; in_header = 0; next }
     in_message {
       message_line++
       if ($0 ~ /[^[:space:]]/) print "commit " commit " message:" message_line ": " $0
@@ -232,7 +232,7 @@ trap 'rm -f "$reply_file"' EXIT
 
 started="$SECONDS"
 printf 'The lines the pushed commits add:\n\n%s\n' "$added_lines" \
-  | LEAK_REVIEW_REVIEWING=1 "$reviewer" --print --safe-mode --model "$model" --tools "" \
+  | REPOSITORY_LEAKS_REVIEWING=1 "$reviewer" --print --safe-mode --model "$model" --tools "" \
     --no-session-persistence --system-prompt "$instructions" >"$reply_file" 2>/dev/null &
 reviewer_process=$!
 perl -e 'sleep shift; kill "TERM", shift' "$timeout" "$reviewer_process" >/dev/null 2>&1 &
@@ -257,7 +257,7 @@ fi
 findings="$(printf '%s\n' "$reply" | grep --extended-regexp '^[^[:space:]].*:[0-9]+: .+')"
 [ -n "$findings" ] || skipped "the reviewer's answer was neither NONE nor a list of findings."
 
-reason="leak-review thinks these added lines may be copied from real work instead of invented:
+reason="repository-leaks thinks these added lines may be copied from real work instead of invented:
 $(printf '%s\n' "$findings" | sed 's/^/  /')
 Check each one before this push publishes it, and allow the push if they are invented. This is a probabilistic second look on top of gitleaks, not a gate.$cut_note"
 

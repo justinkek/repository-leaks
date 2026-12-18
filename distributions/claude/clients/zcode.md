@@ -1,11 +1,11 @@
-# leak-review for ZCode
+# repository-leaks for ZCode
 
 (audience: humans)
 
 ## Installing
 
 Open Settings, then Plugin Management, then Discover, and add
-`justinkek/leak-review` with the `+` button. It installs the same plugin
+`justinkek/repository-leaks` with the `+` button. It installs the same plugin
 as Claude Code does.
 
 The hooks load when a session starts, so the session you installed from does
@@ -25,13 +25,13 @@ Update it under Settings, Plugin Management, where it was added. The bundled
 command line cannot install or update a plugin, so the only way in is the
 window.
 
-Your settings are in `~/.leak-review` and no update touches them.
+Your settings are in `~/.repository-leaks` and no update touches them.
 
 ## Uninstalling
 
 Remove it under Settings, Plugin Management, where it was added.
 
-    rm -rf ~/.leak-review
+    rm -rf ~/.repository-leaks
 
 That takes the settings and the state with it, so nothing is left.
 

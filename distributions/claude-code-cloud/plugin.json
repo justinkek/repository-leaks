@@ -1,16 +1,16 @@
 {
-	"name": "leak-review",
+	"name": "repository-leaks",
 	"version": "0.1.0",
 	"description": "A second look, before a push, for text copied from real work.",
-	"displayName": "leak-review",
+	"displayName": "repository-leaks",
 	"license": "MIT",
-	"repository": "justinkek/leak-review",
+	"repository": "justinkek/repository-leaks",
 	"ai-plugin-sdk": {
 		"version": "0.15.1"
 	},
 	"author": {
 		"name": "Justin Kek",
-		"email": "justinkekjq@gmail.com"
+		"email": "57725347+justinkek@users.noreply.github.com"
 	},
 	"ships": [],
 	"hooks": {

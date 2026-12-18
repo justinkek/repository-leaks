@@ -12,7 +12,7 @@ mkdir -p "$skills"
 # plugin's name here, the way a plugin install would give it.
 for source in "$folder"/skills/*/; do
   [ -f "$source/SKILL.md" ] || continue
-  named="leak-review-$(basename "$source")"
+  named="repository-leaks-$(basename "$source")"
   rm -rf "${skills:?}/$named"
   cp -R "$source." "$skills/$named/"
   if [ "$(head -1 "$source/SKILL.md")" = "---" ]; then
@@ -25,10 +25,10 @@ done
 # when it says it was rendered from this plugin, since another plugin's may
 # sit under the same name.
 for bare in reload settings uninstall update; do
-  if grep --quiet --fixed-strings "Rendered from leak-review " "$skills/$bare/SKILL.md" 2>/dev/null; then
+  if grep --quiet --fixed-strings "Rendered from repository-leaks " "$skills/$bare/SKILL.md" 2>/dev/null; then
     rm -rf "${skills:?}/$bare"
   fi
-  rm -f "$HOME/.claude/commands/leak-review-$bare.md"
+  rm -f "$HOME/.claude/commands/repository-leaks-$bare.md"
 done
 
 "$folder/merge-settings.sh" "$folder/settings.json" "$HOME/.claude/settings.json" "$folder"

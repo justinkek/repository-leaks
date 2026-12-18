@@ -1,9 +1,9 @@
 ---
 name: update
-description: Update leak-review to the latest version
+description: Update repository-leaks to the latest version
 ---
 
-# Updating leak-review
+# Updating repository-leaks
 
 Running this skill is the go-ahead. Update, then say which version was
 installed and which one is now.
@@ -29,26 +29,26 @@ steps under the one that matches.
 ### Antigravity
 
 
-    git clone --depth 1 https://github.com/justinkek/leak-review "${TMPDIR:-/tmp}/leak-review-install"
-    mv "${TMPDIR:-/tmp}/leak-review-install/distributions/antigravity" "${TMPDIR:-/tmp}/leak-review-install/leak-review"
-    agy plugin uninstall leak-review
-    agy plugin install "${TMPDIR:-/tmp}/leak-review-install/leak-review"
-    rm -rf "${TMPDIR:-/tmp}/leak-review-install"
+    git clone --depth 1 https://github.com/justinkek/repository-leaks "${TMPDIR:-/tmp}/repository-leaks-install"
+    mv "${TMPDIR:-/tmp}/repository-leaks-install/distributions/antigravity" "${TMPDIR:-/tmp}/repository-leaks-install/repository-leaks"
+    agy plugin uninstall repository-leaks
+    agy plugin install "${TMPDIR:-/tmp}/repository-leaks-install/repository-leaks"
+    rm -rf "${TMPDIR:-/tmp}/repository-leaks-install"
 
 Antigravity has no update command, so an update is the old copy taken away and
 the new one put in its place. Without the `agy` command, replace the folder by
 hand instead of the two `agy` lines:
 
-    rm -rf ~/.gemini/config/plugins/leak-review
-    cp -R "${TMPDIR:-/tmp}/leak-review-install/leak-review" ~/.gemini/config/plugins/
+    rm -rf ~/.gemini/config/plugins/repository-leaks
+    cp -R "${TMPDIR:-/tmp}/repository-leaks-install/repository-leaks" ~/.gemini/config/plugins/
 
 Antigravity keeps whether a plugin is turned on in its own `config.json`, and
-your settings are in `~/.leak-review`, so the update touches neither. Start a new
+your settings are in `~/.repository-leaks`, so the update touches neither. Start a new
 conversation to be given the new copy.
 
 ## Note
 
-Rendered from leak-review 0.1.0. Say that version when asked which one is
+Rendered from repository-leaks 0.1.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

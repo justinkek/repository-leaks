@@ -1,12 +1,12 @@
 {
-	"name": "leak-review",
-	"displayName": "leak-review",
+	"name": "repository-leaks",
+	"displayName": "repository-leaks",
 	"version": "0.1.0",
 	"description": "A second look, before a push, for text copied from real work.",
 	"author": {
 		"name": "Justin Kek",
-		"email": "justinkekjq@gmail.com"
+		"email": "57725347+justinkek@users.noreply.github.com"
 	},
 	"license": "MIT",
-	"repository": "https://github.com/justinkek/leak-review"
+	"repository": "https://github.com/justinkek/repository-leaks"
 }

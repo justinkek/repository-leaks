@@ -1,9 +1,9 @@
 ---
 name: update
-description: Update leak-review to the latest version
+description: Update repository-leaks to the latest version
 ---
 
-# Updating leak-review
+# Updating repository-leaks
 
 Running this skill is the go-ahead. Update, then say which version was
 installed and which one is now.
@@ -31,8 +31,8 @@ steps under the one that matches.
 A plugin directory under `~/.claude/plugins`, and a project directory you can
 write to. Everything works, and settings persist.
 
-    claude plugin marketplace update leak-review
-    claude plugin update leak-review@leak-review
+    claude plugin marketplace update repository-leaks
+    claude plugin update repository-leaks@repository-leaks
 
 Load the new copy into a session already running by restarting it or running
 `/reload-plugins`.
@@ -40,7 +40,7 @@ Load the new copy into a session already running by restarting it or running
 If the version does not move, the marketplace snapshot is stale: the first of
 the two commands failed or was skipped.
 
-Your settings are in `~/.leak-review` and no install touches them.
+Your settings are in `~/.repository-leaks` and no install touches them.
 
 ### ZCode
 
@@ -52,12 +52,12 @@ Update it under Settings, Plugin Management, where it was added. The bundled
 command line cannot install or update a plugin, so the only way in is the
 window.
 
-Your settings are in `~/.leak-review` and no update touches them.
+Your settings are in `~/.repository-leaks` and no update touches them.
 
 ### Claude Chat
 
 Skills under `/mnt/skills/plugins/`, no plugin directory, and no
-`~/.leak-review` written by anything but you. No hook runs, so nothing
+`~/.repository-leaks` written by anything but you. No hook runs, so nothing
 reads a settings file, and what a session start hook would print only arrives
 when the reload skill prints it.
 
@@ -65,7 +65,7 @@ Open the plus menu, then Plugins, then Manage plugins, and update it there.
 
 ### Claude Cowork
 
-A plugin directory under `~/.claude/plugins`, with `~/.leak-review/state`
+A plugin directory under `~/.claude/plugins`, with `~/.repository-leaks/state`
 written this session. Every hook runs, and the container is discarded when the
 session ends.
 
@@ -73,7 +73,7 @@ Open the plus menu, then Plugins, then Manage plugins, and update it there.
 
 ## Note
 
-Rendered from leak-review 0.1.0. Say that version when asked which one is
+Rendered from repository-leaks 0.1.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

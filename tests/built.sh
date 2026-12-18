@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-if [ -n "${LEAK_REVIEW_BUILT-}" ] && [ -d "$LEAK_REVIEW_BUILT/claude/hooks" ]; then
-  BUILT_HOOKS="$LEAK_REVIEW_BUILT/claude/hooks"
+if [ -n "${REPOSITORY_LEAKS_BUILT-}" ] && [ -d "$REPOSITORY_LEAKS_BUILT/claude/hooks" ]; then
+  BUILT_HOOKS="$REPOSITORY_LEAKS_BUILT/claude/hooks"
 else
   BUILT_ROOT="$(mktemp -d)"
   trap 'rm -rf "$BUILT_ROOT"' EXIT

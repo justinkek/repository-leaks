@@ -1,9 +1,9 @@
 ---
 name: update
-description: Update leak-review to the latest version
+description: Update repository-leaks to the latest version
 ---
 
-# Updating leak-review
+# Updating repository-leaks
 
 Running this skill is the go-ahead. Update, then say which version was
 installed and which one is now.
@@ -30,32 +30,32 @@ steps under the one that matches.
 
 
 Installed by the Cloud Session Install Script from
-🔗 [the install instructions](https://github.com/justinkek/leak-review/blob/main/INSTALL.md), where the checkout lives at
-`/opt/leak-review` inside the container.
+🔗 [the install instructions](https://github.com/justinkek/repository-leaks/blob/main/INSTALL.md), where the checkout lives at
+`/opt/repository-leaks` inside the container.
 
 For every session, edit anything in the Setup script field of your cloud
 environment. The edit rebuilds the environment, which runs the script again and
 pulls the latest release. An untouched environment rebuilds about weekly on its
 own, so it follows releases either way.
 
-For the current session, run `/leak-review-update`, or ask the agent to
-update leak-review.
+For the current session, run `/repository-leaks-update`, or ask the agent to
+update repository-leaks.
 
 (audience: agents) Run the refresh script. Pulling the checkout on its own is not an update.
 
-    printf '{}' | /opt/leak-review/distributions/claude-code-cloud/refresh.sh
+    printf '{}' | /opt/repository-leaks/distributions/claude-code-cloud/refresh.sh
 
 (audience: agents) Then run the session start hook again, since the copy in the
 menu is the one loaded before the update:
 
-    printf '{}' | /opt/leak-review/distributions/claude-code-cloud/hooks/
+    printf '{}' | /opt/repository-leaks/distributions/claude-code-cloud/hooks/
 
 Run `/reload-skills` when you want the menu to list the new copy. The skills on
 disk are already the new ones, and an agent reads them there.
 
 ## Note
 
-Rendered from leak-review 0.1.0. Say that version when asked which one is
+Rendered from repository-leaks 0.1.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

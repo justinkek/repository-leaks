@@ -1,17 +1,17 @@
 ---
 name: uninstall
-description: Remove leak-review from this install
+description: Remove repository-leaks from this install
 ---
 
-# Uninstalling leak-review
+# Uninstalling repository-leaks
 
 Running this skill is the go-ahead for the commands below, and for nothing else.
 Say what was removed and what was left.
 
 Stop and ask before removing anything they do not name.
 
-The settings and state are in `~/.leak-review`, and the steps below remove
-them with the plugin. Where `LEAK_REVIEW_HOME` is set, that is the
+The settings and state are in `~/.repository-leaks`, and the steps below remove
+them with the plugin. Where `REPOSITORY_LEAKS_HOME` is set, that is the
 directory to remove.
 
 ## Afterwards
@@ -29,9 +29,9 @@ steps under the one that matches.
 A plugin directory under `~/.claude/plugins`, and a project directory you can
 write to. Everything works, and settings persist.
 
-    claude plugin uninstall leak-review@leak-review
-    claude plugin marketplace remove leak-review
-    rm -rf ~/.leak-review
+    claude plugin uninstall repository-leaks@repository-leaks
+    claude plugin marketplace remove repository-leaks
+    rm -rf ~/.repository-leaks
 
 The last of the three takes the settings and the state with it, so nothing is
 left.
@@ -44,35 +44,35 @@ it is ZCode's own.
 
 Remove it under Settings, Plugin Management, where it was added.
 
-    rm -rf ~/.leak-review
+    rm -rf ~/.repository-leaks
 
 That takes the settings and the state with it, so nothing is left.
 
 ### Claude Chat
 
 Skills under `/mnt/skills/plugins/`, no plugin directory, and no
-`~/.leak-review` written by anything but you. No hook runs, so nothing
+`~/.repository-leaks` written by anything but you. No hook runs, so nothing
 reads a settings file, and what a session start hook would print only arrives
 when the reload skill prints it.
 
 Open the plus menu, then Plugins, then Manage plugins, and remove it there.
 
-Nothing here writes `~/.leak-review`, so the removal leaves nothing behind.
+Nothing here writes `~/.repository-leaks`, so the removal leaves nothing behind.
 
 ### Claude Cowork
 
-A plugin directory under `~/.claude/plugins`, with `~/.leak-review/state`
+A plugin directory under `~/.claude/plugins`, with `~/.repository-leaks/state`
 written this session. Every hook runs, and the container is discarded when the
 session ends.
 
 Open the plus menu, then Plugins, then Manage plugins, and remove it there.
 
-`~/.leak-review` is inside the session's container, which is discarded when
+`~/.repository-leaks` is inside the session's container, which is discarded when
 the session ends, so nothing is left after that.
 
 ## Note
 
-Rendered from leak-review 0.1.0. Say that version when asked which one is
+Rendered from repository-leaks 0.1.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

@@ -1,12 +1,12 @@
 {
-	"name": "leak-review",
+	"name": "repository-leaks",
 	"interface": {
-		"displayName": "leak-review",
+		"displayName": "repository-leaks",
 		"shortDescription": "A second look, before a push, for text copied from real work."
 	},
 	"plugins": [
 		{
-			"name": "leak-review",
+			"name": "repository-leaks",
 			"source": {
 				"source": "local",
 				"path": "./distributions/codex"

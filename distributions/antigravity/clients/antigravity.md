@@ -1,25 +1,25 @@
-# leak-review for Antigravity
+# repository-leaks for Antigravity
 
 (audience: humans)
 
 ## Installing
 
-    git clone --depth 1 https://github.com/justinkek/leak-review "${TMPDIR:-/tmp}/leak-review-install"
-    mv "${TMPDIR:-/tmp}/leak-review-install/distributions/antigravity" "${TMPDIR:-/tmp}/leak-review-install/leak-review"
-    agy plugin install "${TMPDIR:-/tmp}/leak-review-install/leak-review"
-    rm -rf "${TMPDIR:-/tmp}/leak-review-install"
+    git clone --depth 1 https://github.com/justinkek/repository-leaks "${TMPDIR:-/tmp}/repository-leaks-install"
+    mv "${TMPDIR:-/tmp}/repository-leaks-install/distributions/antigravity" "${TMPDIR:-/tmp}/repository-leaks-install/repository-leaks"
+    agy plugin install "${TMPDIR:-/tmp}/repository-leaks-install/repository-leaks"
+    rm -rf "${TMPDIR:-/tmp}/repository-leaks-install"
 
 Install the folder, not the repository: `agy plugin install
-https://github.com/justinkek/leak-review` would read the manifest at the top of the
+https://github.com/justinkek/repository-leaks` would read the manifest at the top of the
 repository, which is the SDK's and not one Antigravity reads.
 
 Without the `agy` command, copy the folder to where Antigravity looks for
 plugins of yours instead of the `agy` line:
 
     mkdir -p ~/.gemini/config/plugins
-    cp -R "${TMPDIR:-/tmp}/leak-review-install/leak-review" ~/.gemini/config/plugins/
+    cp -R "${TMPDIR:-/tmp}/repository-leaks-install/repository-leaks" ~/.gemini/config/plugins/
 
-The folder is renamed for the plugin, so the installed copy is called leak-review
+The folder is renamed for the plugin, so the installed copy is called repository-leaks
 whether Antigravity names it after its folder or its manifest. Then start a new
 conversation. In the command line, `/hooks` lists the 3 commands the
 plugin registers.
@@ -29,21 +29,21 @@ so the skills are all that reaches a session.
 
 ## Updating
 
-    git clone --depth 1 https://github.com/justinkek/leak-review "${TMPDIR:-/tmp}/leak-review-install"
-    mv "${TMPDIR:-/tmp}/leak-review-install/distributions/antigravity" "${TMPDIR:-/tmp}/leak-review-install/leak-review"
-    agy plugin uninstall leak-review
-    agy plugin install "${TMPDIR:-/tmp}/leak-review-install/leak-review"
-    rm -rf "${TMPDIR:-/tmp}/leak-review-install"
+    git clone --depth 1 https://github.com/justinkek/repository-leaks "${TMPDIR:-/tmp}/repository-leaks-install"
+    mv "${TMPDIR:-/tmp}/repository-leaks-install/distributions/antigravity" "${TMPDIR:-/tmp}/repository-leaks-install/repository-leaks"
+    agy plugin uninstall repository-leaks
+    agy plugin install "${TMPDIR:-/tmp}/repository-leaks-install/repository-leaks"
+    rm -rf "${TMPDIR:-/tmp}/repository-leaks-install"
 
 Antigravity has no update command, so an update is the old copy taken away and
 the new one put in its place. Without the `agy` command, replace the folder by
 hand instead of the two `agy` lines:
 
-    rm -rf ~/.gemini/config/plugins/leak-review
-    cp -R "${TMPDIR:-/tmp}/leak-review-install/leak-review" ~/.gemini/config/plugins/
+    rm -rf ~/.gemini/config/plugins/repository-leaks
+    cp -R "${TMPDIR:-/tmp}/repository-leaks-install/repository-leaks" ~/.gemini/config/plugins/
 
 Antigravity keeps whether a plugin is turned on in its own `config.json`, and
-your settings are in `~/.leak-review`, so the update touches neither. Start a new
+your settings are in `~/.repository-leaks`, so the update touches neither. Start a new
 conversation to be given the new copy.
 
 ## Trying a branch
@@ -51,20 +51,20 @@ conversation to be given the new copy.
 Install a branch or a tag in place of the released version by naming it on the
 clone, and otherwise following the install steps above:
 
-    git clone --depth 1 --branch <branch-or-tag> https://github.com/justinkek/leak-review "${TMPDIR:-/tmp}/leak-review-install"
+    git clone --depth 1 --branch <branch-or-tag> https://github.com/justinkek/repository-leaks "${TMPDIR:-/tmp}/repository-leaks-install"
 
 To go back to the released version, run the install steps as they are written.
-Your settings live in `~/.leak-review` and neither the install nor the update touches
+Your settings live in `~/.repository-leaks` and neither the install nor the update touches
 them.
 
 ## Uninstalling
 
-    agy plugin uninstall leak-review
-    rm -rf ~/.leak-review
+    agy plugin uninstall repository-leaks
+    rm -rf ~/.repository-leaks
 
 Without the `agy` command, remove the folder instead of the first line:
 
-    rm -rf ~/.gemini/config/plugins/leak-review
+    rm -rf ~/.gemini/config/plugins/repository-leaks
 
 The last line takes the settings and the state with it, so nothing is left.
 

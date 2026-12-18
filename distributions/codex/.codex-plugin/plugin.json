@@ -1,10 +1,10 @@
 {
-	"name": "leak-review",
+	"name": "repository-leaks",
 	"version": "0.1.0",
 	"description": "A second look, before a push, for text copied from real work.",
 	"hooks": "./hooks/hooks.json",
 	"interface": {
-		"displayName": "leak-review",
+		"displayName": "repository-leaks",
 		"shortDescription": "A second look, before a push, for text copied from real work."
 	}
 }

@@ -1,4 +1,4 @@
-# leak-review for Codex
+# repository-leaks for Codex
 
 (audience: humans)
 
@@ -12,8 +12,8 @@ those two commands are the whole install, and `/plugins` in the command line or
 the Plugins tab in the app does the same thing. Tell the person to run `/hooks`
 themselves, because trusting a hook is their call, not yours.
 
-    codex plugin marketplace add justinkek/leak-review
-    codex plugin add leak-review@leak-review
+    codex plugin marketplace add justinkek/repository-leaks
+    codex plugin add repository-leaks@repository-leaks
 
 The plugin carries its own hooks and Codex reads them from the manifest, so
 there is nothing to register. Nothing runs yet, though: Codex skips a hook until
@@ -40,8 +40,8 @@ Two things send you back to that screen:
 
 ### Codex
 
-    codex plugin marketplace upgrade leak-review
-    codex plugin add leak-review@leak-review
+    codex plugin marketplace upgrade repository-leaks
+    codex plugin add repository-leaks@repository-leaks
 
 Running `add` again re-installs at the snapshot's version; there is no separate
 update command.
@@ -54,9 +54,9 @@ then Hooks, then Plugin in the desktop app. Then start again.
 
 ### Codex
 
-    codex plugin remove leak-review@leak-review
+    codex plugin remove repository-leaks@repository-leaks
 
-    rm -rf ~/.leak-review
+    rm -rf ~/.repository-leaks
 
 The hooks go with the plugin, so nothing is left behind.
 

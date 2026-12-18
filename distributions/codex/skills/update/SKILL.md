@@ -1,9 +1,9 @@
 ---
 name: update
-description: Update leak-review to the latest version
+description: Update repository-leaks to the latest version
 ---
 
-# Updating leak-review
+# Updating repository-leaks
 
 Running this skill is the go-ahead. Update, then say which version was
 installed and which one is now.
@@ -29,8 +29,8 @@ steps under the one that matches.
 ### Codex
 
 
-    codex plugin marketplace upgrade leak-review
-    codex plugin add leak-review@leak-review
+    codex plugin marketplace upgrade repository-leaks
+    codex plugin add repository-leaks@repository-leaks
 
 Running `add` again re-installs at the snapshot's version; there is no separate
 update command.
@@ -41,7 +41,7 @@ then Hooks, then Plugin in the desktop app. Then start again.
 
 ## Note
 
-Rendered from leak-review 0.1.0. Say that version when asked which one is
+Rendered from repository-leaks 0.1.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

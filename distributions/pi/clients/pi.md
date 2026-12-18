@@ -1,10 +1,10 @@
-# leak-review for Pi
+# repository-leaks for Pi
 
 (audience: humans)
 
 ## Installing
 
-    pi install git:github.com/justinkek/leak-review
+    pi install git:github.com/justinkek/repository-leaks
 
 The extension runs the plugin's hooks: the session start ones when the first
 turn of a session starts, the prompt ones on every turn after that, and the
@@ -12,13 +12,13 @@ stop ones when a turn ends.
 
 ## Updating
 
-    pi update git:github.com/justinkek/leak-review
+    pi update git:github.com/justinkek/repository-leaks
 
 ## Uninstalling
 
-    pi remove git:github.com/justinkek/leak-review
+    pi remove git:github.com/justinkek/repository-leaks
 
-    rm -rf ~/.leak-review
+    rm -rf ~/.repository-leaks
 
 That takes the settings and the state with it, so nothing is left.
 

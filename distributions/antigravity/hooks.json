@@ -1,5 +1,5 @@
 {
-	"leak-review": {
+	"repository-leaks": {
 		"PreToolUse": [
 			{
 				"matcher": "^(run_command)$",

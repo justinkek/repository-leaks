@@ -1,9 +1,9 @@
 ---
 name: pause
-description: Stop leak-review printing anything in this conversation
+description: Stop repository-leaks printing anything in this conversation
 ---
 
-# Pausing leak-review here
+# Pausing repository-leaks here
 
 Running this skill is the go-ahead for the one command below, and for nothing
 else.
@@ -17,11 +17,11 @@ later one, is untouched.
 Nothing is uninstalled and no setting changes. What was already printed into
 this conversation stays in it; say so.
 
-Tell them `/leak-review-resume` turns it back on.
+Tell them `/repository-leaks-resume` turns it back on.
 
 ## Note
 
-Rendered from leak-review 0.1.0. Say that version when asked which one is
+Rendered from repository-leaks 0.1.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

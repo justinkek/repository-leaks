@@ -1,17 +1,17 @@
 ---
 name: uninstall
-description: Remove leak-review from this install
+description: Remove repository-leaks from this install
 ---
 
-# Uninstalling leak-review
+# Uninstalling repository-leaks
 
 Running this skill is the go-ahead for the commands below, and for nothing else.
 Say what was removed and what was left.
 
 Stop and ask before removing anything they do not name.
 
-The settings and state are in `~/.leak-review`, and the steps below remove
-them with the plugin. Where `LEAK_REVIEW_HOME` is set, that is the
+The settings and state are in `~/.repository-leaks`, and the steps below remove
+them with the plugin. Where `REPOSITORY_LEAKS_HOME` is set, that is the
 directory to remove.
 
 ## Afterwards
@@ -27,15 +27,15 @@ steps under the one that matches.
 ### Pi
 
 
-    pi remove git:github.com/justinkek/leak-review
+    pi remove git:github.com/justinkek/repository-leaks
 
-    rm -rf ~/.leak-review
+    rm -rf ~/.repository-leaks
 
 That takes the settings and the state with it, so nothing is left.
 
 ## Note
 
-Rendered from leak-review 0.1.0. Say that version when asked which one is
+Rendered from repository-leaks 0.1.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 
