@@ -1,12 +1,12 @@
 {
 	"name": "repository-leaks",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "A second look, before a push, for text copied from real work.",
 	"displayName": "repository-leaks",
 	"license": "MIT",
 	"repository": "justinkek/repository-leaks",
 	"ai-plugin-sdk": {
-		"version": "0.15.1"
+		"version": "0.15.6"
 	},
 	"author": {
 		"name": "Justin Kek",
@@ -38,6 +38,11 @@
 			"kind": "count",
 			"default": "400",
 			"says": "the most added lines a review reads; a longer push is cut to this many"
+		},
+		"OWN_TICKET_KEYS": {
+			"kind": "text",
+			"default": "",
+			"says": "the ticket keys that are the repository's own, separated by spaces, as in `ABC XYZ`; their ids are never a finding"
 		}
 	}
 }
