@@ -24,6 +24,7 @@ are the keys below without the `REPOSITORY_LEAKS_` they carry in the environment
 | `REPOSITORY_LEAKS_MODEL` | `haiku` | the model that reads a push, as `claude --model` takes it |
 | `REPOSITORY_LEAKS_TIMEOUT` | `20` | the seconds a review may take before the push goes ahead unreviewed |
 | `REPOSITORY_LEAKS_MAX_LINES` | `400` | the most added lines a review reads; a longer push is cut to this many |
+| `REPOSITORY_LEAKS_OWN_TICKET_KEYS` | unset | the ticket keys that are the repository's own, separated by spaces, as in `ABC XYZ`; their ids are never a finding |
 
 `REPOSITORY_LEAKS_HOME` moves the settings file and the state under it together.
 
@@ -119,7 +120,7 @@ A list setting's variable holds the same JSON object the file holds for it.
 
 ## Note
 
-Rendered from repository-leaks 0.1.0. Say that version when asked which one is
+Rendered from repository-leaks 0.2.0. Say that version when asked which one is
 installed, and say it is the version this file was built from rather than one
 read off disk.
 

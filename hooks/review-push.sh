@@ -121,6 +121,8 @@ for word in "${push_arguments[@]}"; do
   esac
 done
 
+settings_from_project "$push_directory"
+
 in_repository() { git -C "$push_directory" "$@"; }
 
 if [ -z "$remote" ]; then
@@ -202,6 +204,19 @@ added_lines="$(in_repository log --patch --no-merges --no-color --no-ext-diff --
 
 [ -n "$added_lines" ] || exit 0
 
+own_ticket_keys="$(setting_value OWN_TICKET_KEYS)"
+if [ -n "$own_ticket_keys" ]; then
+  added_lines="$(printf '%s\n' "$added_lines" | own_ticket_keys="$own_ticket_keys" LC_ALL=C perl -pe '
+    BEGIN {
+      $keys = join "|", grep { /^[A-Za-z][A-Za-z0-9_]*$/ } split /[\s,]+/, $ENV{own_ticket_keys};
+    }
+    next unless $keys && /^(.*?:\d+: )(.*)$/s;
+    ($location, $text) = ($1, $2);
+    $text =~ s/(?<![A-Za-z0-9_-])(?:$keys)-\d+(?![A-Za-z0-9_])/[own ticket]/gi;
+    $_ = $location . $text;
+  ')" || skipped "perl could not read the ticket keys."
+fi
+
 limit="$(setting_value MAX_LINES)"
 [ "$limit" -gt 0 ] 2>/dev/null || limit=400
 total="$(printf '%s\n' "$added_lines" | grep --count '')"
@@ -220,7 +235,7 @@ instructions='You check text that is about to be published in a public git repos
 
 Decide whether any of it looks copied from real work instead of invented: the name of a real company or client the author works with, a colleague'"'"'s name, handle or email address, an internal hostname, URL, IP range, repository, project code name, ticket key, account, environment or team name, or wording that reads like it was pasted out of a private system, chat or document.
 
-These are fine and are never findings: well-known public products, companies, services and open-source projects named as tools; the author'"'"'s own public repositories; AI attribution trailers such as Co-Authored-By; and plainly made-up examples such as example.com, Acme, Jane Doe or foo.
+These are fine and are never findings: well-known public products, companies, services and open-source projects named as tools; the author'"'"'s own public repositories; AI attribution trailers such as Co-Authored-By; [own ticket], which stands for a ticket of the repository itself; and plainly made-up examples such as example.com, Acme, Jane Doe or foo.
 
 When unsure, prefer a finding: a person reads every finding before the push goes ahead.
 

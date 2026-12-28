@@ -246,5 +246,34 @@ output="$(hook_output "git push origin side")"
 grep --quiet --fixed-strings 'side.txt:1: A side branch note.' "$STUB_RECORD/prompt"
 assert_holds "a new branch is read for its commits the remote lacks" "$?"
 
+printf "Test group: the ids of the repository's own tickets\n"
+
+git -C "$repository" checkout --quiet -b tickets
+commit_file "tickets.txt" $'See ABC-12, abc-13, XABC-14, ABC-15th and NOP-16.\nABC-17 is for Zephyrcrest.\n' "Fix the labels (ABC-12)"
+prompt_holds() { grep --quiet --fixed-strings -- "$1" "$STUB_RECORD/prompt"; echo "$?"; }
+
+output="$(hook_output 'git push origin tickets')"
+assert_holds "with no keys named, the message is read whole" "$(prompt_holds 'Fix the labels (ABC-12)')"
+
+mkdir -p "$repository/.repository-leaks"
+printf '{ "OWN_TICKET_KEYS": "ABC, XYZ" }\n' > "$repository/.repository-leaks/settings.json"
+output="$(hook_output 'git push origin tickets')"
+assert_holds "an own id in the message is not read" "$(prompt_holds 'Fix the labels ([own ticket])')"
+assert_holds "in either case, and no other key is touched" \
+  "$(prompt_holds 'tickets.txt:1: See [own ticket], [own ticket], XABC-14, ABC-15th and NOP-16.')"
+assert_holds "the rest of a line that names one is still read" "$(prompt_holds 'tickets.txt:2: [own ticket] is for Zephyrcrest.')"
+
+output="$(STUB_REPLY='tickets.txt:2: names a company' hook_output 'git push origin tickets')"
+assert_eq "and a finding in it still asks" "ask" "$(decision_of "$output")"
+
+output="$(hook_output "git -C $repository push origin tickets" "$sandbox")"
+assert_holds "the keys are those of the repository pushed" "$(prompt_holds 'Fix the labels ([own ticket])')"
+
+other="$sandbox/other"
+git clone --quiet "$sandbox/remote.git" "$other" 2>/dev/null
+git -C "$other" commit --quiet --allow-empty --message "Fix the export (ABC-12)"
+output="$(hook_output "git -C $other push origin HEAD:other")"
+assert_holds "and never those of the folder the command starts in" "$(prompt_holds 'Fix the export (ABC-12)')"
+
 printf "\n%d passed, %d failed\n" "$pass" "$fail"
 [ "$fail" -eq 0 ]

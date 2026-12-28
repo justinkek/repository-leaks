@@ -42,8 +42,11 @@ It runs `claude --print --safe-mode --tools ""` on `MODEL`, so the review sessio
 | `REPOSITORY_LEAKS_MODEL` | `haiku` | the model that reads a push, as `claude --model` takes it |
 | `REPOSITORY_LEAKS_TIMEOUT` | `20` | the seconds a review may take before the push goes ahead unreviewed |
 | `REPOSITORY_LEAKS_MAX_LINES` | `400` | the most added lines a review reads |
+| `REPOSITORY_LEAKS_OWN_TICKET_KEYS` | none | the ticket keys that are the repository's own, such as `ABC XYZ` |
 
 Set one in the environment, or without the `REPOSITORY_LEAKS_` prefix in a project's `.repository-leaks/settings.json` or in `~/.repository-leaks/settings.json`.
+
+A repository whose commits name its own tickets lists their keys in its `.repository-leaks/settings.json`, as `{ "OWN_TICKET_KEYS": "ABC XYZ" }`. `ABC-12` is then replaced by `[own ticket]` before the model reads the push. The rest of the line is still read, and so is the id of any other tracker.
 
 ## What it does not catch
 

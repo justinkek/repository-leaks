@@ -16,6 +16,7 @@ plugin_setting_default() {
     MODEL) printf '%s' 'haiku' ;;
     TIMEOUT) printf '%s' '20' ;;
     MAX_LINES) printf '%s' '400' ;;
+    OWN_TICKET_KEYS) printf '%s' '' ;;
   esac
 }
 
@@ -28,6 +29,7 @@ plugin_setting_kind() {
     MODEL) printf '%s' 'text' ;;
     TIMEOUT) printf '%s' 'count' ;;
     MAX_LINES) printf '%s' 'count' ;;
+    OWN_TICKET_KEYS) printf '%s' 'text' ;;
   esac
 }
 
